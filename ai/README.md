@@ -18,8 +18,9 @@
   - BUG-02: logueada como Ana abrí `/orders/3` y vi la orden de Bruno (nombre y dirección).
   - BUG-05: apliqué `FLOCK10`, recargué y pude aplicar `BIENVENIDA15`: quedaron los dos cupones.
   - BUG-08: 3 × Ceramic mug ($8.35) muestra $25.04 en vez de $25.05.
+  - Reporte 3 / BUG-07: agregué distintos productos con "Add" desde el catálogo y al recargar el carrito se borran todos; pasa con cualquier producto.
   - BUG-09: la orden #2 muestra 10/15/2026 23:30, cuando en hora de Argentina es 10/14/2026 23:30.
-- **Resto de los bugs (incluidos los 3 reportes de usuarios):** los verifiqué con la evidencia de los tests en el reporte HTML de Playwright (`npx playwright show-report`), revisando el valor esperado vs. el recibido de cada uno, y con las requests a la API que ejecutó la IA. Los bugs de API (BUG-03, BUG-04, BUG-10) no se pueden reproducir desde la UI porque la interfaz limita esos valores.
+- **Resto de los bugs (incluidos los reportes 1 y 2):** los verifiqué con la evidencia de los tests en el reporte HTML de Playwright (`npx playwright show-report`), revisando el valor esperado vs. el recibido de cada uno, y con las requests a la API que ejecutó la IA. Los bugs de API (BUG-03, BUG-04, BUG-10) no se pueden reproducir desde la UI porque la interfaz limita esos valores.
 - **Los tests detectan el bug de verdad:** corrí `npm test` contra la app original → los 12 tests con `[BUG-xx]` **fallan** y los 2 existentes pasan. Revisé que cada uno falle por el motivo esperado (ej. `Expected "$25.05" / Received "$25.04"`, `Expected 404 / Received 200`), no por un error del test.
 - **Los tests pasan cuando el bug se arregla:** la IA aplicó correcciones mínimas en una **copia aparte** de la app (sin tocar `app/` de este repo) y la suite completa pasó (14/14). Así confirmé que los tests sirven como regresión y no están mal planteados.
 - **Datos de la spec:** verifiqué a mano los cálculos esperados (ej. 3 × $8.35 = $25.05; 10% de $39.90 = $3.99; 02:30 UTC = 23:30 del día anterior en Argentina).

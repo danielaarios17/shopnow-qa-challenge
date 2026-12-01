@@ -123,7 +123,7 @@ Ordenados por prioridad (más importante primero). Todos fueron reproducidos en 
   2. Ir a Cart → la remera aparece.
   3. Recargar (F5).
 - **Expected result:** la remera sigue en el carrito.
-- **Actual result:** el carrito queda vacío. Si el producto se agrega desde la página de detalle ("Add to cart") sí persiste.
+- **Actual result:** el carrito queda vacío. Pasa con cualquier producto agregado con "Add" desde el catálogo (probado con varios). Si el producto se agrega desde la página de detalle ("Add to cart") sí persiste.
 - **Automated test:** `tests/cart.spec.ts` → `[BUG-07]`
 - **Root cause in the code (optional):** `Catalog.tsx` usa `cart.setItems(...)` directamente, que no guarda en `localStorage`; la página de detalle usa `cart.add`, que sí lo hace.
 
